@@ -5,7 +5,7 @@
   Academic team project · PHP · MySQL · Vanilla JavaScript · Docker Compose
 </p>
 
-> **Repository layout:** application source and Docker configuration are under [`source/`](./source). This README documents the existing team project; it does not claim the later Java/Spring version is implemented.
+> **Repository layout:** application source and Docker configuration are under [`source/`](./source). This README documents the existing academic team implementation.
 
 ## 1. Mô tả ngắn và trạng thái dự án
 
