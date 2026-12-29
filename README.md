@@ -1,12 +1,19 @@
 # B'TRIPLE POS
 
+<p align="center">
+  <strong>Retail Point-of-Sale Web Application</strong><br/>
+  Academic team project · PHP · MySQL · Vanilla JavaScript · Docker Compose
+</p>
+
+> **Repository layout:** application source and Docker configuration are under [`source/`](./source). This README documents the existing academic team implementation.
+
 ## 1. Mô tả ngắn và trạng thái dự án
 
 Ứng dụng quản lý bán hàng thời trang với màn hình POS, quản lý sản phẩm, hóa
 đơn, khách hàng, nhân viên, báo cáo và cấu hình cửa hàng.
 
 > **Trạng thái:** Frontend Vanilla JavaScript và Backend PHP/PDO đã được tích hợp
-> qua JSON API cùng origin.;
+> qua JSON API cùng origin;
 > có Docker Compose cho môi trường phát triển.
 
 ## Setup & Run nhanh (Docker)
@@ -19,9 +26,10 @@
 
 ### Cài đặt và khởi chạy
 
-Mở PowerShell tại thư mục gốc dự án:
+Mở PowerShell tại thư mục gốc của repository (sau khi clone):
 
 ```powershell
+cd source
 if (-not (Test-Path .env)) {
     Copy-Item docker.env.example .env
 }
@@ -36,9 +44,9 @@ khi dùng dữ liệu thật hoặc chia sẻ môi trường. Không commit file
 
 ### Database
 
-- [`backend/database/schema.sql`](./backend/database/schema.sql) tạo database
+- [`backend/database/schema.sql`](./source/backend/database/schema.sql) tạo database
   `fashion_pos_db` và các bảng.
-- [`backend/database/seed.sql`](./backend/database/seed.sql) khởi tạo tài khoản
+- [`backend/database/seed.sql`](./source/backend/database/seed.sql) khởi tạo tài khoản
   quản trị demo `admin/admin`, 4 danh mục và 8 sản phẩm quần áo mẫu cho POS.
   Seed không tạo khách hàng hoặc hóa đơn giả.
 - Docker tự chạy hai file SQL trên theo thứ tự khi khởi tạo volume MySQL mới.
@@ -52,7 +60,7 @@ docker compose down
 ```
 
 Để xem hướng dẫn cài đặt không dùng Docker, cấu hình môi trường và xử lý sự cố,
-xem [các bước chạy local](#7-cài-đặt-và-chạy-local) và [DOCKER.md](./DOCKER.md).
+xem [các bước chạy local](#6-cài-đặt-và-chạy-local) và [DOCKER.md](./source/DOCKER.md).
 
 ## 2. Mục lục
 
@@ -132,7 +140,7 @@ php -m
    - XAMPP: `C:\xampp\htdocs\web_pos_fashion`
    - Laragon: `C:\laragon\www\web_pos_fashion`
 2. Khởi động MySQL trong XAMPP/Laragon.
-3. Mở Terminal tại thư mục gốc của repository.
+3. Mở Terminal tại thư mục `source/` của repository (`cd source` từ thư mục gốc).
 
 ### 6.2 Tạo và nạp database
 
@@ -147,7 +155,7 @@ Có thể dùng phpMyAdmin:
 4. Seed không phải script reset; có thể chạy lại để thêm các dòng dữ liệu mẫu
    đang thiếu mà không xóa hoặc ghi đè đơn hàng.
 
-Hoặc dùng MySQL CLI từ thư mục gốc:
+Hoặc dùng MySQL CLI từ thư mục `source/` trong **Command Prompt (cmd.exe)**; cú pháp `<` không dùng trực tiếp trong PowerShell:
 
 ```powershell
 mysql -u root -p < backend\database\schema.sql
@@ -177,7 +185,7 @@ Thay `DB_USERNAME`/`DB_PASSWORD` theo MySQL local của bạn. Không dùng
 
 ### 6.4 Chạy ứng dụng
 
-Từ thư mục gốc:
+Từ thư mục `source/`:
 
 ```powershell
 php -S 127.0.0.1:8000 -t frontend backend/dev-router.php
@@ -209,7 +217,7 @@ cài đặt trong database đó; xác nhận đã chọn đúng database trướ
 Cần cài Docker Desktop (Windows/macOS) hoặc Docker Engine cùng Docker Compose
 Plugin (Linux), sau đó mở Docker daemon.
 
-Từ PowerShell tại thư mục gốc repository:
+Từ PowerShell tại thư mục `source/` (nếu đang ở repo root, chạy `cd source` trước):
 
 ```powershell
 if (-not (Test-Path .env)) {
@@ -283,10 +291,10 @@ không ghi credential thật trong issue, chat hoặc log.
 | `MAIL_FROM` | Khi gửi thư | Địa chỉ email gửi |
 
 Các biến `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD` và
-`MYSQL_ROOT_PASSWORD` trong root `.env` là bắt buộc cho Docker Compose. Không
+`MYSQL_ROOT_PASSWORD` trong `source/.env` là bắt buộc cho Docker Compose. Không
 đặt SMTP thì tính năng mời nhân viên qua email không hoạt động.
 
-Với Docker, sửa file `.env` ở **thư mục gốc**, cùng cấp `compose.yaml`
+Với Docker, sửa file `.env` ở **thư mục `source/`**, cùng cấp `compose.yaml`
 (`backend/.env` không được Compose dùng để cấp SMTP cho container). Gmail cần
 bật xác minh 2 bước rồi tạo **App Password**; không dùng mật khẩu đăng nhập
 Google. Điền App Password vào `SMTP_PASSWORD` (có thể nhập liền 16 ký tự):
@@ -338,7 +346,7 @@ cùng máy; nếu nhân viên dùng thiết bị khác, cần URL HTTPS công kh
 ## 9. Cấu trúc mã nguồn
 
 ```text
-web_pos_fashion/
+web_pos_fashion/source/
 ├── backend/
 │   ├── config/
 │   │   ├── app.php                 # session, upload
@@ -405,6 +413,17 @@ web_pos_fashion/
 được kiểm tra lại trong Backend.
 
 ## 11. Kiến trúc ứng dụng
+
+```mermaid
+flowchart LR
+    U[Browser POS] -->|HTTP JSON API| W[PHP front controller + router]
+    W --> S[Session / CSRF / role middleware]
+    S --> C[Controllers]
+    C --> M[PDO / data access]
+    M --> DB[(MySQL)]
+```
+
+Diagram reflects the current PHP implementation; it is not a Java backend.
 
 ### Frontend
 
@@ -564,7 +583,7 @@ code hoặc Git.
 ## 15. Docker và build production
 
 - Hướng dẫn Docker chuyên sâu, giải thích Dockerfile/Compose, network, volume,
-  lệnh thường dùng và xử lý sự cố: [DOCKER.md](./DOCKER.md).
+  lệnh thường dùng và xử lý sự cố: [DOCKER.md](./source/DOCKER.md).
 - `Dockerfile` tạo PHP CLI image có `pdo_mysql` và `mbstring`, sau đó chạy
   `backend/dev-router.php` để phục vụ Frontend, API và uploads cùng origin.
 - `compose.yaml` chạy hai service: `app` (PHP) và `db` (MySQL 8.4). MySQL chỉ
